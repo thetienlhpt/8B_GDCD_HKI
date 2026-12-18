@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phiếu học tập GDCD 8B - Trường THCS Hùng Vương</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Be Vietnam Pro (dễ đọc, hiện đại) & Dancing Script (nghệ thuật) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #082B62;
+            --blue: #075AA4;
+            --cyan: #62D6E8;
+            --teal: #008C89;
+            --orange: #F58A13;
+            --green: #579B16;
+            --cream: #F8F6EF;
+            --charcoal: #242424;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: var(--cream);
+            color: var(--charcoal);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Chữ chìm mờ "Nguyen Tien" chéo toàn nền, không cản trở đọc nội dung */
+        .watermark-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.045;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='140'%3E%3Ctext x='20' y='80' transform='rotate(-28 110 70)' fill='%23082B62' font-family='Be Vietnam Pro, sans-serif' font-size='18' font-weight='700' letter-spacing='1'%3ENguyen Tien%3C/text%3E%3C/svg%3E");
+            background-repeat: repeat;
+        }
+
+        /* Layered Paper Art - nền nhiều lớp cắt giấy chuyển sắc theo từng câu */
+        .paper-bg-wrapper {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            transition: background 0.6s ease;
+        }
+
+        .paper-wave {
+            position: absolute;
+            left: -5%;
+            width: 110%;
+            pointer-events: none;
+            transition: fill 0.6s ease;
+            filter: drop-shadow(0 -6px 12px rgba(8, 43, 98, 0.12));
+        }
+
+        /* 3D Embossed Typography cho tiêu đề chính */
+        .title-3d {
+            color: var(--navy);
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            text-shadow:
+                0 1px 0 #d5e4f5,
+                0 2px 0 #c2d7ef,
+                0 3px 0 #acc7e6,
+                0 4px 0 #95b6db,
+                0 5px 0 #62D6E8,
+                0 8px 16px rgba(8, 43, 98, 0.25);
+        }
+
+        .font-art {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Card-based Paper Cut Art */
+        .paper-card {
+            background: #FFFFFF;
+            border-radius: 24px;
+            border: 3px solid var(--cyan);
+            box-shadow:
+                0 12px 0 -4px #dff5f9,
+                0 12px 0 -1px var(--cyan),
+                0 22px 38px rgba(8, 43, 98, 0.14),
+                inset 0 2px 0 rgba(255, 255, 255, 0.9);
+            position: relative;
+        }
+
+        .paper-card-cream {
+            background: var(--cream);
+            border-radius: 22px;
+            border: 2.5px solid var(--cyan);
+            box-shadow:
+                0 8px 0 -2px rgba(8, 43, 98, 0.08),
+                0 16px 30px rgba(8, 43, 98, 0.12);
+        }
+
+        /* Paper-cut buttons */
+        .btn-paper {
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease, opacity 0.2s ease;
+            border-radius: 16px;
+            font-weight: 700;
+        }
+
+        .btn-paper:not(:disabled):hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-paper:not(:disabled):active {
+            transform: translateY(2px);
+        }
+
+        .btn-primary-navy {
+            background: linear-gradient(135deg, var(--blue) 0%, var(--navy) 100%);
+            color: #FFFFFF;
+            border: 2px solid var(--cyan);
+            box-shadow: 0 5px 0 var(--navy), 0 10px 20px rgba(8, 43, 98, 0.25);
+        }
+
+        .btn-primary-navy:not(:disabled):active {
+            box-shadow: 0 2px 0 var(--navy), 0 4px 10px rgba(8, 43, 98, 0.2);
+        }
+
+        .btn-next-active {
+            background: linear-gradient(135deg, var(--orange) 0%, #e07608 100%);
+            color: #FFFFFF;
+            border: 2px solid #ffe0b8;
+            box-shadow: 0 5px 0 #b85d00, 0 10px 20px rgba(245, 138, 19, 0.35);
+            cursor: pointer;
+        }
+
+        .btn-next-disabled {
+            background: #cbd5e1;
+            color: #64748b;
+            border: 2px solid #e2e8f0;
+            box-shadow: 0 4px 0 #94a3b8;
+            cursor: not-allowed;
+            opacity: 0.78;
+        }
+
+        /* Option buttons (Phần I) */
+        .option-btn {
+            background: var(--cream);
+            color: var(--charcoal);
+            border: 2.5px solid #cde8f0;
+            border-radius: 16px;
+            box-shadow: 0 4px 0 #cfe7ee;
+            transition: all 0.18s ease;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .option-btn:not(:disabled):hover {
+            border-color: var(--blue);
+            background: #f0f9ff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #9ad3e6;
+        }
+
+        .option-btn.is-correct {
+            background: #eaf6dc !important;
+            border-color: var(--green) !important;
+            color: #2c5209 !important;
+            box-shadow: 0 4px 0 var(--green) !important;
+        }
+
+        .option-btn.is-wrong {
+            background: #ffece6 !important;
+            border-color: #d9381e !important;
+            color: #7f1d1d !important;
+            box-shadow: 0 4px 0 #d9381e !important;
+        }
+
+        /* Đúng / Sai buttons (Phần II) */
+        .tf-btn {
+            border-radius: 12px;
+            font-weight: 700;
+            border: 2px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--charcoal);
+            box-shadow: 0 3px 0 #cbd5e1;
+            transition: all 0.15s ease;
+            cursor: pointer;
+        }
+
+        .tf-btn:not(:disabled):hover {
+            transform: translateY(-1px);
+            border-color: var(--blue);
+        }
+
+        .tf-btn.selected-correct {
+            background: var(--green);
+            border-color: #3f730d;
+            color: #ffffff;
+            box-shadow: 0 3px 0 #3f730d;
+        }
+
+        .tf-btn.selected-wrong {
+            background: #d9381e;
+            border-color: #9e220e;
+            color: #ffffff;
+            box-shadow: 0 3px 0 #9e220e;
+        }
+
+        /* Hiệu ứng mô hình thu nhỏ nổi nhẹ */
+        @keyframes floatPaper {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(1.5deg); }
+        }
+
+        .float-miniature {
+            animation: floatPaper 4.5s ease-in-out infinite;
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.35s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Nền nghệ thuật cắt giấy nhiều lớp (Layered Paper Art) -->
+    <div id="paperBg" class="paper-bg-wrapper" style="background: linear-gradient(160deg, #F8F6EF 0%, #e4f5f9 55%, #dbeeff 100%);">
+        <!-- Lớp giấy trên -->
+        <svg class="paper-wave top-0" viewBox="0 0 1440 160" preserveAspectRatio="none" style="height: 110px;">
+            <path id="waveTop" fill="#62D6E8" fill-opacity="0.22" d="M0,96L60,85.3C120,75,240,53,360,58.7C480,64,600,96,720,101.3C840,107,960,85,1080,69.3C1200,53,1320,43,1380,37.3L1440,32L1440,0L0,0Z"></path>
+        </svg>
+        <!-- Hai lớp giấy xếp chồng dưới cùng -->
+        <svg class="paper-wave bottom-0" viewBox="0 0 1440 180" preserveAspectRatio="none" style="height: 140px;">
+            <path id="waveBottomBack" fill="#075AA4" fill-opacity="0.14" d="M0,96L80,106.7C160,117,320,139,480,133.3C640,128,800,96,960,85.3C1120,75,1280,85,1360,90.7L1440,96L1440,180L0,180Z"></path>
+        </svg>
+        <svg class="paper-wave bottom-0" viewBox="0 0 1440 140" preserveAspectRatio="none" style="height: 95px;">
+            <path id="waveBottomFront" fill="#008C89" fill-opacity="0.16" d="M0,64L60,74.7C120,85,240,107,360,106.7C480,107,600,85,720,74.7C840,64,960,64,1080,74.7C1200,85,1320,107,1380,117.3L1440,128L1440,140L0,140Z"></path>
+        </svg>
+    </div>
+
+    <!-- Chữ chìm mờ "Nguyen Tien" xoay chéo trên toàn nền -->
+    <div class="watermark-layer" aria-hidden="true"></div>
+
+    <!-- Thanh tiêu đề cố định trên toàn giao diện -->
+    <header class="sticky top-0 z-30 w-full backdrop-blur-md bg-[#F8F6EF]/90 border-b-2 border-[#62D6E8] shadow-sm">
+        <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+            <!-- Góc trái trên: GDCD 8 -->
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs sm:text-sm font-extrabold text-white shadow-sm whitespace-nowrap" style="background-color: #075AA4;">
+                    GDCD 8
+                </span>
+            </div>
+
+            <!-- Giữa trên: Trường THCS Hùng Vương -->
+            <div class="text-center flex-1 min-w-0 px-1">
+                <p class="text-xs sm:text-base font-extrabold uppercase tracking-wide truncate" style="color: #082B62;">
+                    Trường THCS Hùng Vương
+                </p>
+            </div>
+
+            <!-- Góc phải trên: Design. Nguyễn Tiên (chữ nghệ thuật) -->
+            <div class="flex items-center justify-end min-w-0">
+                <span class="font-art text-base sm:text-xl md:text-2xl font-bold whitespace-nowrap" style="color: #082B62;">
+                    Design. Nguyễn Tiên
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Nội dung chính -->
+    <main class="relative z-10 max-w-4xl mx-auto px-3 sm:px-5 py-5 sm:py-8 min-h-[calc(100vh-72px)] flex flex-col justify-center">
+
+        <!-- ======================= 1. TRANG ĐẦU (START SCREEN) ======================= -->
+        <section id="startScreen" class="fade-in-up">
+            <div class="paper-card p-5 sm:p-8 md:p-10 text-center relative overflow-hidden">
+                <!-- Góc trang trí lớp giấy -->
+                <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full opacity-20" style="background-color: #F58A13;"></div>
+                <div class="absolute -bottom-8 -left-8 w-28 h-28 rounded-full opacity-20" style="background-color: #579B16;"></div>
+
+                <!-- Số lượt làm bài hiển thị rõ ở trang đầu -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-4 shadow-sm border-2 border-[#62D6E8] bg-[#F8F6EF]">
+                    <span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color: #F58A13;"></span>
+                    <span class="text-sm sm:text-base font-bold" style="color: #082B62;">
+                        Số lượt làm bài: <span class="attempt-count text-[#F58A13] font-extrabold">1</span>
+                    </span>
+                </div>
+
+                <!-- 3D Miniature Illustration (Mô hình cắt giấy thu nhỏ bằng SVG) -->
+                <div class="flex justify-center my-2 sm:my-4">
+                    <svg class="w-40 h-28 sm:w-52 sm:h-32 float-miniature" viewBox="0 0 260 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Minh họa mô hình học tập cắt giấy">
+                        <!-- Đế giấy -->
+                        <ellipse cx="130" cy="138" rx="102" ry="16" fill="#082B62" fill-opacity="0.14"/>
+                        <!-- Lớp giấy sách xanh dương -->
+                        <rect x="42" y="88" width="176" height="44" rx="10" fill="#075AA4"/>
+                        <rect x="48" y="82" width="164" height="42" rx="9" fill="#62D6E8"/>
+                        <!-- Quyển sách mở trắng kem -->
+                        <path d="M62 72C62 66 95 62 130 74C165 62 198 66 198 72V114C198 108 165 104 130 116C95 104 62 108 62 114V72Z" fill="#F8F6EF" stroke="#082B62" stroke-width="3"/>
+                        <line x1="130" y1="74" x2="130" y2="116" stroke="#082B62" stroke-width="3"/>
+                        <!-- Cây xanh cắt giấy bên trái -->
+                        <rect x="86" y="48" width="8" height="24" rx="3" fill="#8B5A2B"/>
+                        <circle cx="90" cy="40" r="18" fill="#579B16"/>
+                        <circle cx="84" cy="34" r="6" fill="#82c93a"/>
+                        <!-- Ngôi sao / Huy hiệu lẽ phải ở giữa -->
+                        <path d="M130 18L137 33L154 35L141 47L145 63L130 55L115 63L119 47L106 35L123 33L130 18Z" fill="#F58A13" stroke="#082B62" stroke-width="2.5" stroke-linejoin="round"/>
+                        <!-- Quả địa cầu cắt giấy bên phải -->
+                        <circle cx="174" cy="46" r="17" fill="#008C89" stroke="#082B62" stroke-width="2.5"/>
+                        <path d="M164 40C169 36 174 44 181 39C185 45 178 52 170 51C165 50 162 44 164 40Z" fill="#579B16"/>
+                        <path d="M174 63V69M164 69H184" stroke="#082B62" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <!-- Tiêu đề chính chữ nổi 3D -->
+                <h1 class="title-3d text-3xl sm:text-4xl md:text-5xl leading-tight mb-2">
+                    PHIẾU HỌC TẬP GDCD 8B
+                </h1>
+                <p class="text-sm sm:text-base font-semibold mb-6 sm:mb-8" style="color: #075AA4;">
+                    Đề cương ôn tập Học kỳ I • Năm học 2026–2027
+                </p>
+
+                <!-- Form nhập Họ và tên + Lớp trên cùng 1 hàng (không hiển thị hướng dẫn dài dòng) -->
+                <div class="max-w-xl mx-auto space-y-4 text-left">
+                    <div class="grid grid-cols-[2fr_1fr] gap-2.5 sm:gap-4 items-end">
+                        <div>
+                            <label for="studentName" class="block text-sm font-bold mb-1.5" style="color: #082B62;">
+                                Họ và tên học sinh
+                            </label>
+                            <input id="studentName" type="text" placeholder="Nhập họ và tên..."
+                                class="w-full px-3 sm:px-4 py-3 rounded-xl border-2 border-[#62D6E8] bg-[#F8F6EF] text-[#242424] font-semibold focus:outline-none focus:border-[#075AA4] focus:ring-2 focus:ring-[#62D6E8]/50 text-sm sm:text-base">
+                        </div>
+                        <div>
+                            <label for="studentClass" class="block text-sm font-bold mb-1.5" style="color: #082B62;">
+                                Lớp
+                            </label>
+                            <input id="studentClass" type="text" placeholder="VD: 8B"
+                                class="w-full px-3 sm:px-4 py-3 rounded-xl border-2 border-[#62D6E8] bg-[#F8F6EF] text-[#242424] font-semibold focus:outline-none focus:border-[#075AA4] focus:ring-2 focus:ring-[#62D6E8]/50 text-sm sm:text-base">
+                        </div>
+                    </div>
+
+                    <!-- Thông báo lỗi nhập liệu (thay thế alert) -->
+                    <p id="startError" class="hidden text-sm font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2 text-center"></p>
+
+                    <button id="startBtn" type="button"
+                        class="btn-paper btn-primary-navy w-full py-3.5 text-lg sm:text-xl tracking-wide uppercase mt-2">
+                        BẮT ĐẦU
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= 2. MÀN HÌNH LÀM BÀI (QUIZ SCREEN) ======================= -->
+        <section id="quizScreen" class="hidden space-y-4">
+            <!-- Thanh thông tin & thống kê (Card-based Infographic) -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+                <div class="rounded-2xl p-3 text-white shadow-md border-2 border-white/40" style="background-color: #075AA4;">
+                    <div class="text-[11px] sm:text-xs font-semibold opacity-90">Đã hoàn thành</div>
+                    <div id="statDone" class="text-lg sm:text-xl font-extrabold">0/29</div>
+                </div>
+                <div class="rounded-2xl p-3 text-white shadow-md border-2 border-white/40" style="background-color: #579B16;">
+                    <div class="text-[11px] sm:text-xs font-semibold opacity-90">Số câu đúng</div>
+                    <div id="statCorrect" class="text-lg sm:text-xl font-extrabold">0</div>
+                </div>
+                <div class="rounded-2xl p-3 text-white shadow-md border-2 border-white/40" style="background-color: #F58A13;">
+                    <div class="text-[11px] sm:text-xs font-semibold opacity-90">Số câu sai</div>
+                    <div id="statWrong" class="text-lg sm:text-xl font-extrabold">0</div>
+                </div>
+                <div class="rounded-2xl p-3 text-white shadow-md border-2 border-white/40" style="background-color: #008C89;">
+                    <div class="text-[11px] sm:text-xs font-semibold opacity-90">Số lượt làm bài</div>
+                    <div class="attempt-count text-lg sm:text-xl font-extrabold">1</div>
+                </div>
+            </div>
+
+            <!-- Thanh tiến độ -->
+            <div class="w-full h-3 rounded-full bg-white/80 border border-[#62D6E8] overflow-hidden shadow-inner">
+                <div id="progressBar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: linear-gradient(90deg, #075AA4, #008C89, #579B16);"></div>
+            </div>
+
+            <!-- Thẻ câu hỏi chính -->
+            <div id="questionCard" class="paper-card p-4 sm:p-7 fade-in-up">
+                <!-- Dòng nhận diện GV. Nguyễn Tiên & loại phần -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b-2 border-dashed border-[#62D6E8]">
+                    <span id="questionBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold text-white" style="background-color: #082B62;">
+                        PHẦN I • CÂU 1/29
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold border border-[#62D6E8] bg-[#F8F6EF]" style="color: #082B62;">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0112 20.055a12.083 12.083 0 01-6.16-9.477L12 14z"/>
+                        </svg>
+                        GV. Nguyễn Tiên
+                    </span>
+                </div>
+
+                <!-- Vùng hiển thị nội dung câu hỏi & phương án -->
+                <div id="questionContent"></div>
+
+                <!-- Nút điều hướng CÂU TIẾP THEO (chỉ sáng khi đã trả lời xong) -->
+                <div class="mt-6 pt-4 border-t-2 border-dashed border-[#62D6E8] flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div class="text-xs sm:text-sm font-semibold text-[#082B62]/80 text-center sm:text-left">
+                        <span id="studentInfoMini"></span>
+                    </div>
+                    <button id="nextBtn" type="button" disabled
+                        class="btn-paper btn-next-disabled w-full sm:w-auto px-7 py-3 text-base sm:text-lg tracking-wide uppercase">
+                        CÂU TIẾP THEO
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= 3. MÀN HÌNH TỔNG KẾT (RESULT SCREEN) ======================= -->
+        <section id="resultScreen" class="hidden fade-in-up">
+            <div class="paper-card p-5 sm:p-8 md:p-10 text-center">
+                <!-- Huy hiệu chúc mừng 3D Miniature -->
+                <div class="flex justify-center mb-3">
+                    <svg class="w-24 h-24 sm:w-28 sm:h-28 float-miniature" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="60" cy="60" r="52" fill="#62D6E8" fill-opacity="0.25"/>
+                        <circle cx="60" cy="56" r="38" fill="#F58A13" stroke="#082B62" stroke-width="4"/>
+                        <circle cx="60" cy="56" r="28" fill="#F8F6EF"/>
+                        <path d="M60 36L66 49L80 51L70 60L72 74L60 67L48 74L50 60L40 51L54 49L60 36Z" fill="#075AA4"/>
+                    </svg>
+                </div>
+
+                <h2 class="title-3d text-2xl sm:text-4xl mb-2">KẾT QUẢ BÀI LÀM</h2>
+                <p id="resultMessage" class="text-base sm:text-lg font-bold mb-6 px-2" style="color: #008C89;"></p>
+
+                <!-- Thông tin học sinh & số lượt để giáo viên theo dõi -->
+                <div class="paper-card-cream p-4 sm:p-5 mb-6 text-left max-w-lg mx-auto">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm sm:text-base">
+                        <div>
+                            <span class="text-slate-500 font-semibold block text-xs uppercase">Họ và tên</span>
+                            <span id="resName" class="font-extrabold text-[#082B62]"></span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 font-semibold block text-xs uppercase">Lớp</span>
+                            <span id="resClass" class="font-extrabold text-[#082B62]"></span>
+                        </div>
+                        <div class="sm:col-span-2 pt-2 border-t border-[#62D6E8]/60 flex items-center justify-between">
+                            <span class="text-slate-600 font-bold">Số lượt làm bài:</span>
+                            <span class="attempt-count px-3 py-0.5 rounded-full text-white font-extrabold" style="background-color: #008C89;">1</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thống kê chi tiết -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-7 max-w-2xl mx-auto">
+                    <div class="rounded-2xl p-4 text-white shadow-md" style="background-color: #075AA4;">
+                        <div class="text-xs font-semibold opacity-90">Tổng ý / câu</div>
+                        <div id="resTotal" class="text-2xl font-extrabold mt-1">44</div>
+                    </div>
+                    <div class="rounded-2xl p-4 text-white shadow-md" style="background-color: #579B16;">
+                        <div class="text-xs font-semibold opacity-90">Làm đúng</div>
+                        <div id="resCorrect" class="text-2xl font-extrabold mt-1">0</div>
+                    </div>
+                    <div class="rounded-2xl p-4 text-white shadow-md" style="background-color: #F58A13;">
+                        <div class="text-xs font-semibold opacity-90">Làm sai</div>
+                        <div id="resWrong" class="text-2xl font-extrabold mt-1">0</div>
+                    </div>
+                    <div class="rounded-2xl p-4 text-white shadow-md" style="background-color: #082B62;">
+                        <div class="text-xs font-semibold opacity-90">Đạt tỷ lệ</div>
+                        <div id="resPercent" class="text-2xl font-extrabold mt-1">0%</div>
+                    </div>
+                </div>
+
+                <!-- Trạng thái gửi kết quả lên Google Sheet -->
+                <p id="sheetSyncStatus" class="hidden text-xs sm:text-sm font-semibold mb-5 px-4 py-2 rounded-xl border border-[#62D6E8] bg-[#F8F6EF] text-[#082B62] max-w-lg mx-auto"></p>
+
+                <!-- Nút LÀM LẠI BÀI (tăng lượt & đảo câu) -->
+                <button id="retryBtn" type="button"
+                    class="btn-paper btn-next-active px-8 py-4 text-lg sm:text-xl uppercase tracking-wide w-full sm:w-auto">
+                    LÀM LẠI BÀI (ĐẢO CÂU)
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // ============================================================
+        // DÁN LINK WEB APP GOOGLE APPS SCRIPT CỦA CÔ VÀO ĐÂY:
+        // ============================================================
+        const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxUuPYFX7pQuB3AbvDH62TSA_nFeVy9EqzN9lFvH4klUnQLehOJNm4f42WkubrEHlyD/exec";
+
+        // Hàm gửi kết quả học sinh lên Google Sheet (5 cột: Thời gian, Họ và tên, Lớp, Lượt làm bài, Số câu đúng/tổng câu)
+        async function guiKetQuaLenSheet({ hoTen, lop, attempt, correct, total }) {
+            const statusEl = document.getElementById('sheetSyncStatus');
+            if (!GOOGLE_SHEET_WEBHOOK_URL || GOOGLE_SHEET_WEBHOOK_URL.includes('DAN_LINK_WEB_APP')) {
+                if (statusEl) {
+                    statusEl.classList.remove('hidden');
+                    statusEl.className = 'text-xs sm:text-sm font-semibold mb-5 px-4 py-2 rounded-xl border border-[#F58A13] bg-[#fff4e5] text-[#9a4e00] max-w-lg mx-auto';
+                    statusEl.textContent = 'Chưa gắn link Google Apps Script (kết quả chưa được lưu lên Google Sheet).';
+                }
+                return;
+            }
+
+            if (statusEl) {
+                statusEl.classList.remove('hidden');
+                statusEl.className = 'text-xs sm:text-sm font-semibold mb-5 px-4 py-2 rounded-xl border border-[#62D6E8] bg-[#eef9fc] text-[#075AA4] max-w-lg mx-auto';
+                statusEl.textContent = 'Đang gửi kết quả lên Google Sheet...';
+            }
+
+            try {
+                await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        hoTen,
+                        lop,
+                        attempt,
+                        correct,
+                        total,
+                        scoreText: `${correct}/${total}`
+                    })
+                });
+                if (statusEl) {
+                    statusEl.className = 'text-xs sm:text-sm font-semibold mb-5 px-4 py-2 rounded-xl border border-[#579B16] bg-[#eaf6dc] text-[#2c5209] max-w-lg mx-auto';
+                    statusEl.textContent = 'Đã gửi kết quả lên Google Sheet thành công!';
+                }
+            } catch (err) {
+                console.error('Lỗi gửi Google Sheet:', err);
+                if (statusEl) {
+                    statusEl.className = 'text-xs sm:text-sm font-semibold mb-5 px-4 py-2 rounded-xl border border-[#d9381e] bg-[#ffece6] text-[#7f1d1d] max-w-lg mx-auto';
+                    statusEl.textContent = 'Chưa gửi được kết quả. Vui lòng kiểm tra kết nối mạng!';
+                }
+            }
+        }
+
+        // ============================================================
+        // 1. DỮ LIỆU CÂU HỎI (GIỮ NGUYÊN VĂN TỪ ĐỀ CƯƠNG GDCD 8B)
+        // ============================================================
+        const PART1_QUESTIONS = [
+            {
+                id: 'p1_1', type: 'mcq', part: 'PHẦN I',
+                text: 'Những điều được cho là đúng đắn, phù hợp với đạo lý và lợi ích chung của xã hội được gọi là',
+                options: ['khiêm tốn.', 'công bằng.', 'lẽ phải.', 'trung thực'],
+                answer: 2,
+                explanation: 'Lẽ phải là những điều được coi là đúng đắn, phù hợp với đạo lí và lợi ích chung của xã hội.'
+            },
+            {
+                id: 'p1_2', type: 'mcq', part: 'PHẦN I',
+                text: 'Bảo vệ lẽ phải là gì?',
+                options: ['Bao che cho nhưng hành vi sai trái', 'Dám đấu tranh với cái sai, cái xấu, cái ác.', 'Làm ngơ trước sự bất công', 'Chỉ nói đúng khi thấy có lợi'],
+                answer: 1,
+                explanation: 'Bảo vệ lẽ phải là tôn trọng, ủng hộ điều đúng đắn và dám đấu tranh với cái sai, cái xấu, cái ác.'
+            },
+            {
+                id: 'p1_3', type: 'mcq', part: 'PHẦN I',
+                text: 'Biểu hiện nào sau đây thể hiện việc bảo vệ lẽ phải?',
+                options: ['Thấy người khác làm sai nhưng im lặng bỏ qua.', 'Dám nói lên sự thật và ủng hộ điều đúng đắn.', 'Luôn đồng ý với ý kiến của số đông dù biết là sai.', 'Bao che cho hành vi vi phạm của bạn thân mình.'],
+                answer: 1,
+                explanation: 'Dám nói lên sự thật và ủng hộ điều đúng đắn là biểu hiện trực tiếp của việc bảo vệ lẽ phải.'
+            },
+            {
+                id: 'p1_4', type: 'mcq', part: 'PHẦN I',
+                text: 'Hành vi nào sau đây thể hiện bảo vệ lẽ phải?',
+                options: ['Tố cáo hành vi trộm cắp', 'Thấy bạn bắt nạt người khác nhưng im lặng', 'Cổ vũ bạn vi phạm nội quy', 'Tránh né khi thấy điều sai trái'],
+                answer: 0,
+                explanation: 'Tố cáo hành vi trộm cắp là hành động đấu tranh với cái sai để bảo vệ lẽ phải và lợi ích chung.'
+            },
+            {
+                id: 'p1_5', type: 'mcq', part: 'PHẦN I',
+                text: 'Toàn bộ các điều kiện tự nhiên, nhân tạo bao quanh con người, có tác động đến đời sống, sự tồn tại, phát triển của con người và thiên nhiên là nội dung của khái niệm',
+                options: ['tài nguyên thiên nhiên.', 'môi trường thiên nhiên.', 'tự nhiên.', 'môi trường.'],
+                answer: 3,
+                explanation: 'Đây là định nghĩa đầy đủ của khái niệm môi trường.'
+            },
+            {
+                id: 'p1_6', type: 'mcq', part: 'PHẦN I',
+                text: 'Yếu tố nào sau đây thuộc về tài nguyên thiên nhiên?',
+                options: ['Các tòa nhà cao tầng.', 'Đường cao tốc hiện đại.', 'Khoáng sản trong lòng đất.', 'Các loại máy móc sản xuất.'],
+                answer: 2,
+                explanation: 'Khoáng sản trong lòng đất là của cải có sẵn trong tự nhiên nên thuộc tài nguyên thiên nhiên.'
+            },
+            {
+                id: 'p1_7', type: 'mcq', part: 'PHẦN I',
+                text: 'Câu ca dao tục ngữ nào thể hiện kinh nghiệm quan sát thiên nhiên của con người?',
+                options: ['Nhất nước, nhì phân, tam cần, tứ giống', 'Làm ruộng ăn cơm nằm, chăm tằm ăn cơm đứng', 'Chớp đông nhay nháy, gà gáy thì mưa', 'Lá lành đùm lá rách'],
+                answer: 2,
+                explanation: '"Chớp đông nhay nháy, gà gáy thì mưa" thể hiện kinh nghiệm quan sát hiện tượng thiên nhiên để dự đoán thời tiết.'
+            },
+            {
+                id: 'p1_8', type: 'mcq', part: 'PHẦN I',
+                text: 'Ngày Môi trường Thế giới được Liên Hợp Quốc phát động và tổ chức hằng năm vào ngày nào?',
+                options: ['Ngày 5 tháng 6.', 'Ngày 22 tháng 4.', 'Ngày 16 tháng 9.', 'Ngày 22 tháng 3.'],
+                answer: 0,
+                explanation: 'Ngày Môi trường Thế giới được tổ chức hằng năm vào ngày 5 tháng 6.'
+            },
+            {
+                id: 'p1_9', type: 'mcq', part: 'PHẦN I',
+                text: 'Việc cá nhân đưa ra những kết quả cụ thể mà mình mong muốn đạt được trong một khoảng thời gian nhất định được gọi là',
+                options: ['biện pháp thực thi cá nhân.', 'mục tiêu cá nhân.', 'giải pháp cá nhân.', 'hoàn cảnh cá nhân.'],
+                answer: 1,
+                explanation: 'Mục tiêu cá nhân là những kết quả cụ thể mà cá nhân mong muốn đạt được trong một khoảng thời gian nhất định.'
+            },
+            {
+                id: 'p1_10', type: 'mcq', part: 'PHẦN I',
+                text: 'Phân loại theo thời gian, mục tiêu cá nhân được phân chia thành mục tiêu ngắn hạn và',
+                options: ['mục tiêu trung hạn.', 'mục tiêu cụ thể.', 'mục tiêu dài hạn.', 'mục tiêu vô hạn'],
+                answer: 2,
+                explanation: 'Xét theo thời gian, mục tiêu cá nhân gồm mục tiêu ngắn hạn và mục tiêu dài hạn.'
+            },
+            {
+                id: 'p1_11', type: 'mcq', part: 'PHẦN I',
+                text: 'Bạn K đặt mục tiêu mỗi ngày dành 30 phút tập thể dục, lợi ích của việc xác định mục tiêu cá nhân của bạn K là gì?',
+                options: ['Giúp bạn K có định hướng', 'Giúp bạn K có sức khỏe tốt', 'Giúp bạn K có vóc dáng đẹp', 'Giúp bạn K có định hướng, động lực để thực hiện việc tập thể dục, nâng cao sức khỏe'],
+                answer: 3,
+                explanation: 'Mục tiêu rõ ràng giúp K vừa có định hướng, động lực tập luyện vừa nâng cao sức khỏe.'
+            },
+            {
+                id: 'p1_12', type: 'mcq', part: 'PHẦN I',
+                text: 'Mục tiêu học tập hợp lí của học sinh là',
+                options: ['Học đều, học đúng phương pháp', 'Chỉ học khi bị nhắc nhở', 'Làm bài tập theo cảm hứng', 'Học để đối phó'],
+                answer: 0,
+                explanation: 'Học đều và học đúng phương pháp là mục tiêu học tập tích cực, hợp lí và bền vững.'
+            },
+            {
+                id: 'p1_13', type: 'mcq', part: 'PHẦN I',
+                text: 'Khi chứng kiến một người bị đối xử bất công, việc làm nào sau đây thể hiện thái độ tôn trọng lẽ phải?',
+                options: ['Đồng tình với người có quyền lực hơn.', 'Bênh vực người bị đối xử bất công và lên tiếng bảo vệ điều đúng.', 'Không quan tâm vì không liên quan đến bản thân.', 'Im lặng để tránh gặp rắc rối.'],
+                answer: 1,
+                explanation: 'Bênh vực người bị đối xử bất công và lên tiếng bảo vệ điều đúng thể hiện rõ thái độ tôn trọng lẽ phải.'
+            },
+            {
+                id: 'p1_14', type: 'mcq', part: 'PHẦN I',
+                text: 'Người biết bảo vệ lẽ phải thường có thái độ như thế nào?',
+                options: ['Thiên vị người thân trong mọi trường hợp.', 'Chỉ bảo vệ điều đúng khi có lợi cho bản thân.', 'Tôn trọng sự thật, công tâm và dũng cảm đấu tranh với điều sai trái.', 'Đồng tình với mọi ý kiến của bạn bè.'],
+                answer: 2,
+                explanation: 'Người bảo vệ lẽ phải luôn tôn trọng sự thật, công tâm và dũng cảm đấu tranh với điều sai trái.'
+            },
+            {
+                id: 'p1_15', type: 'mcq', part: 'PHẦN I',
+                text: 'Trong giờ kiểm tra, phát hiện bạn bên cạnh đang quay cóp bài, hành động nào sau đây thể hiện sự tôn trọng lẽ phải?',
+                options: ['Giả vờ không nhìn thấy.', 'Cho bạn chép bài để giữ tình bạn.', 'Cổ vũ bạn tiếp tục quay cóp.', 'Nhắc nhở bạn không được gian lận trong học tập.'],
+                answer: 3,
+                explanation: 'Nhắc nhở bạn không gian lận là hành động đúng đắn, tôn trọng lẽ phải và giúp bạn tiến bộ.'
+            },
+            {
+                id: 'p1_16', type: 'mcq', part: 'PHẦN I',
+                text: 'Việc bảo vệ lẽ phải có ý nghĩa như thế nào đối với đời sống xã hội?',
+                options: ['Góp phần xây dựng môi trường sống công bằng, lành mạnh.', 'Làm cho mọi người luôn có cùng một ý kiến.', 'Giúp cá nhân đạt được lợi ích bằng mọi cách.', 'Hạn chế quyền tự do của mỗi người.'],
+                answer: 0,
+                explanation: 'Bảo vệ lẽ phải góp phần xây dựng xã hội công bằng, lành mạnh và văn minh.'
+            },
+            {
+                id: 'p1_17', type: 'mcq', part: 'PHẦN I',
+                text: 'Tài nguyên thiên nhiên là những của cải có sẵn trong tự nhiên mà con người có thể',
+                options: ['Sản xuất ra bằng máy móc.', 'Khai thác và sử dụng phục vụ cuộc sống.', 'Tạo ra từ các công trình xây dựng.', 'Thay thế hoàn toàn bằng sản phẩm nhân tạo.'],
+                answer: 1,
+                explanation: 'Tài nguyên thiên nhiên là của cải có sẵn trong tự nhiên để con người khai thác, sử dụng phục vụ đời sống.'
+            },
+            {
+                id: 'p1_18', type: 'mcq', part: 'PHẦN I',
+                text: 'Hành động nào sau đây góp phần sử dụng tiết kiệm tài nguyên thiên nhiên?',
+                options: ['Khai thác khoáng sản không theo quy hoạch.', 'Chặt phá rừng để mở rộng diện tích sản xuất.', 'Sử dụng điện, nước hợp lí và tiết kiệm.', 'Săn bắt động vật hoang dã trái phép.'],
+                answer: 2,
+                explanation: 'Sử dụng điện, nước hợp lí và tiết kiệm giúp bảo vệ và duy trì nguồn tài nguyên thiên nhiên.'
+            },
+            {
+                id: 'p1_19', type: 'mcq', part: 'PHẦN I',
+                text: 'Hành vi nào sau đây gây ô nhiễm môi trường?',
+                options: ['Phân loại rác thải trước khi xử lí.', 'Trồng cây xanh tại khu dân cư.', 'Thu gom rác thải đúng nơi quy định.', 'Xả nước thải chưa qua xử lí ra sông, hồ.'],
+                answer: 3,
+                explanation: 'Xả nước thải chưa qua xử lí ra sông, hồ gây ô nhiễm nguồn nước và môi trường sống.'
+            },
+            {
+                id: 'p1_20', type: 'mcq', part: 'PHẦN I',
+                text: 'Tài nguyên nào sau đây thuộc nhóm tài nguyên có khả năng phục hồi nếu được quản lí và khai thác hợp lí?',
+                options: ['Rừng.', 'Than đá.', 'Dầu mỏ.', 'Quặng sắt.'],
+                answer: 0,
+                explanation: 'Rừng là tài nguyên sinh học có khả năng tái tạo, phục hồi nếu được quản lí và khai thác hợp lí.'
+            },
+            {
+                id: 'p1_21', type: 'mcq', part: 'PHẦN I',
+                text: 'Một mục tiêu cá nhân được xem là cụ thể khi thể hiện rõ',
+                options: ['Mong muốn chung chung của bản thân.', 'Điều bản thân muốn đạt được và kết quả cần hướng tới.', 'Những việc người khác yêu cầu thực hiện.', 'Những điều không cần có thời hạn hoàn thành.'],
+                answer: 1,
+                explanation: 'Mục tiêu cụ thể cần nêu rõ điều bản thân muốn đạt được và kết quả cần hướng tới.'
+            },
+            {
+                id: 'p1_22', type: 'mcq', part: 'PHẦN I',
+                text: 'Tiêu chí nào của nguyên tắc SMART thể hiện mục tiêu có thể kiểm tra, đánh giá bằng kết quả cụ thể?',
+                options: ['Specific (Tính cụ thể).', 'Attainable (Tính khả thi).', 'Measurable (Tính đo lường).', 'Relevant (Tính liên quan).'],
+                answer: 2,
+                explanation: 'Measurable (Tính đo lường) giúp kiểm tra, đánh giá tiến độ và kết quả thực hiện mục tiêu.'
+            },
+            {
+                id: 'p1_23', type: 'mcq', part: 'PHẦN I',
+                text: 'Mục tiêu nào sau đây được xem là mục tiêu ngắn hạn?',
+                options: ['Trở thành bác sĩ trong 10 năm tới.', 'Xây dựng sự nghiệp ổn định trong tương lai.', 'Hoàn thành chương trình đại học sau 5 năm.', 'Hoàn thành bài tập được giao trong tuần này.'],
+                answer: 3,
+                explanation: 'Hoàn thành bài tập trong tuần này là mục tiêu có thời gian thực hiện ngắn (ngắn hạn).'
+            },
+            {
+                id: 'p1_24', type: 'mcq', part: 'PHẦN I',
+                text: 'Khi xác định mục tiêu cá nhân, mỗi người cần căn cứ chủ yếu vào yếu tố nào?',
+                options: ['Khả năng, điều kiện thực tế và mong muốn của bản thân.', 'Mong muốn của bạn bè mà không cần cân nhắc.', 'Những mục tiêu vượt quá khả năng của bản thân.', 'Sự đánh giá của người khác mà không cần quan tâm đến bản thân.'],
+                answer: 0,
+                explanation: 'Xác định mục tiêu cần dựa trên khả năng, điều kiện thực tế và mong muốn của chính bản thân.'
+            }
+        ];
+
+        const PART2_QUESTIONS = [
+            {
+                id: 'p2_1', type: 'tf', part: 'PHẦN II',
+                text: 'Để chuẩn bị cho kì thi cuối học kì I, giáo viên lớp 8E yêu cầu học sinh làm đề ôn tập và chuẩn bị trước đáp án cho các câu hỏi trong bộ đề soạn sẵn. Thấy vậy, Hoài nói với các bạn cùng bàn chia nhau mỗi bạn làm một môn sau đó tổng hợp lại nộp cho giáo viên, làm như vậy vừa nhanh mà bạn nào cũng có sản phẩm nộp. Đồng tình với Hoài, Hoa bổ sung thêm ý kiến là chúng ta lấy trong sách giải các bài đã có sẵn để đỡ mất thời gian tập văn nghệ cho dịp cuối năm. Lan phản đối cách làm đối phó này. Lan còn đề nghị cả nhóm chia sẻ tài liệu ôn tập bằng tệp điện tử, chỉ in những nội dung thật cần thiết và tận dụng giấy đã sử dụng một mặt để ghi nháp, nhằm hạn chế lãng phí giấy.',
+                statements: [
+                    { label: 'a)', text: 'Khi nhận thấy cách làm đối phó của Hoài và Hoa chưa phù hợp, Lan nên im lặng để tránh xảy ra tranh luận.', answer: false, explanation: 'Im lặng trước cách làm đối phó, thiếu trung thực không phải là thái độ bảo vệ lẽ phải.' },
+                    { label: 'b)', text: 'Đề nghị chia sẻ tài liệu bằng tệp điện tử, hạn chế in ấn không cần thiết và tận dụng giấy đã sử dụng một mặt là việc làm góp phần bảo vệ môi trường, tài nguyên thiên nhiên.', answer: true, explanation: 'Hạn chế lãng phí giấy giúp tiết kiệm tài nguyên rừng và bảo vệ môi trường.' },
+                    { label: 'c)', text: 'Bạn Lan phản đối ý tưởng của bạn Hoài và Hoa là đã thể hiện việc bảo vệ lẽ phải.', answer: true, explanation: 'Lan dám lên tiếng phản đối cách làm sai trái, thiếu trung thực.' },
+                    { label: 'd)', text: 'Việc xác định mỗi bạn làm một bài sau đó tổng hợp lại để nộp cho giáo viên là thể hiện việc xác định mục tiêu cá nhân.', answer: false, explanation: 'Đây là hành vi làm đối phó, chép bài, không phải xác định mục tiêu cá nhân đúng đắn.' }
+                ]
+            },
+            {
+                id: 'p2_2', type: 'tf', part: 'PHẦN II',
+                text: 'Trường trung học cơ sở X tổ chức buổi “Trồng cây gây rừng” cho học sinh lớp 8 vào sáng Chủ nhật, do Đoàn trường tổ chức. Lớp 8A đặt mục tiêu mỗi bạn sẽ trồng và chăm sóc tối thiếu từ 3 cây trở lên vì vậy đa số các bạn học sinh rất hào hứng tham gia. Tuy nhiên, các bạn C, D, H không muốn tham gia hoạt động này nên đã báo ốm. Các bạn cho rằng trồng cây gây rừng là trách nhiệm của người lớn, không phải của học sinh trung học cơ sở.',
+                statements: [
+                    { label: 'a)', text: 'Hoạt động trồng cây, gây rừng là biện pháp để bảo vệ tài nguyên và môi trường.', answer: true, explanation: 'Trồng cây gây rừng giúp bảo vệ tài nguyên rừng, điều hòa khí hậu và giữ gìn môi trường.' },
+                    { label: 'b)', text: 'Mỗi thành viên trong lớp đặt mục tiêu trồng và chăm sóc tối thiểu từ 3 cây trở lên là chưa phù hợp với việc xác định mục tiêu cá nhân.', answer: false, explanation: 'Mục tiêu này cụ thể, đo lường được (tối thiểu 3 cây) và phù hợp với khả năng học sinh.' },
+                    { label: 'c)', text: 'Việc các bạn học sinh hào hứng tham gia phong trào trồng cây là vừa thể hiện ý thức lao động tự giác, tích cực vừa thể hiện ý thức bảo vệ tài nguyên và môi trường.', answer: true, explanation: 'Tham gia tích cực thể hiện tinh thần trách nhiệm với cộng đồng và môi trường.' },
+                    { label: 'd)', text: 'Các bạn C,D,H cho rằng trồng cây không phải là việc làm của học sinh chính là bảo vệ lẽ phải.', answer: false, explanation: 'Bảo vệ môi trường là trách nhiệm chung của mọi người, việc báo ốm trốn tránh là sai.' }
+                ]
+            },
+            {
+                id: 'p2_3', type: 'tf', part: 'PHẦN II',
+                text: 'Bạn A thành lập nhóm để tham gia cuộc thi thiết kế sản phẩm tái chế chào mừng ngày 22/12 do nhà trường tổ chức. Trong buổi họp nhóm, A đưa ra kế hoạch làm mô hình tái hiện truyền thống kiên cường chống giặc ngoại xâm từ bìa các-tông và chai nhựa đã qua sử dụng. G lên tiếng phản đối vì cho rằng trong thời đại 4.0 hiện nay, không nên khơi gợi lại những truyền thống xưa cũ, đồng thời đề nghị mua hẳn vật liệu nhựa mới, xốp mới cho đẹp và nhanh hơn, không cần tận dụng rác thải tái chế.',
+                statements: [
+                    { label: 'a)', text: 'Ý kiến của bạn G cho rằng không nên khơi gợi truyền thống chống giặc ngoại xâm của dân tộc là hành vi không tôn trọng lẽ phải.', answer: true, explanation: 'Truyền thống yêu nước, chống giặc ngoại xâm là giá trị đúng đắn cần trân trọng và giữ gìn.' },
+                    { label: 'b)', text: 'Đề xuất sử dụng bìa các-tông và chai nhựa đã qua sử dụng của bạn A là việc làm góp phần bảo vệ môi trường và tài nguyên thiên nhiên.', answer: true, explanation: 'Tái chế vật liệu cũ giúp giảm rác thải và tiết kiệm tài nguyên.' },
+                    { label: 'c)', text: 'Việc bạn G muốn mua vật liệu nhựa, xốp dùng một lần thay vì tái chế là biểu hiện của lối sống tiết kiệm, thân thiện với môi trường.', answer: false, explanation: 'Mua nhựa, xốp mới dùng một lần gây lãng phí và tăng lượng rác thải khó phân hủy.' },
+                    { label: 'd)', text: 'Nhóm của bạn A đặt mục tiêu hoàn thành sản phẩm dự thi trước ngày 22/12 thuộc loại mục tiêu dài hạn.', answer: false, explanation: 'Đây là mục tiêu ngắn hạn vì được thực hiện trong khoảng thời gian ngắn.' }
+                ]
+            },
+            {
+                id: 'p2_4', type: 'tf', part: 'PHẦN II',
+                text: 'Chị Hạnh là nhân viên bán hàng của một công ty mỹ phẩm lớn. Để đạt được mục tiêu bán 1000 sản phẩm mỗi tháng, chị Hạnh đã nỗ lực không ngừng giới thiệu sản phẩm đến khách hàng qua nhiều kênh thông tin khác nhau như nhắn tin bằng các ứng dụng mạng xã hội, gửi thư điện tử, gọi điện thoại,... bất kể ngày đêm. Đặc biệt để khách hàng tin tưởng, khi giới thiệu chị thường phóng đại công dụng của sản phẩm cũng như ít đề cập đến một số tác dụng phụ khi sử dụng sản phẩm của mình.',
+                statements: [
+                    { label: 'a)', text: 'Việc chị Hạnh chuyển sang quảng bá sản phẩm trực tuyến thay vì in ấn tờ rơi giấy hàng loạt là hành động góp phần tiết kiệm tài nguyên và bảo vệ môi trường.', answer: true, explanation: 'Quảng bá trực tuyến giúp hạn chế tiêu thụ giấy in, góp phần bảo vệ tài nguyên.' },
+                    { label: 'b)', text: 'Hành vi phóng đại công dụng và che giấu tác dụng phụ để đạt doanh số của chị Hạnh là cách làm sáng tạo, linh hoạt khi thực hiện mục tiêu cá nhân.', answer: false, explanation: 'Phóng đại công dụng và che giấu tác dụng phụ là thiếu trung thực, trái với lẽ phải.' },
+                    { label: 'c)', text: 'Mục tiêu bán 1000 sản phẩm mỗi tháng của chị Hạnh là mục tiêu chưa đảm bảo tính cụ thể và không thể đo lường được.', answer: false, explanation: 'Con số 1000 sản phẩm/tháng rất cụ thể và hoàn toàn có thể đo lường được.' },
+                    { label: 'd)', text: 'Mục tiêu bán 1000 sản phẩm mỗi tháng mà chị Hạnh đặt ra thuộc loại mục tiêu ngắn hạn.', answer: true, explanation: 'Thời hạn thực hiện theo từng tháng nên đây là mục tiêu ngắn hạn.' }
+                ]
+            },
+            {
+                id: 'p2_5', type: 'tf', part: 'PHẦN II',
+                text: 'Hưởng ứng phong trào bảo vệ môi trường tại địa phương, lớp 8A tổ chức hoạt động thu gom rác thải và trồng cây xanh. Trong quá trình tham gia, Lan phát hiện một số bạn đổ rác không đúng nơi quy định nhưng không dám nhắc nhở vì sợ mất lòng bạn bè. Lan đặt mục tiêu trong học kì này sẽ nâng cao ý thức bảo vệ môi trường, tích cực tuyên truyền và vận động các bạn cùng thực hiện.',
+                statements: [
+                    { label: 'a)', text: 'Lan nên im lặng trước hành vi xả rác không đúng nơi quy định để tránh xảy ra mâu thuẫn với bạn bè.', answer: false, explanation: 'Cần mạnh dạn góp ý, nhắc nhở nhẹ nhàng để bảo vệ điều đúng và giữ gìn môi trường.' },
+                    { label: 'b)', text: 'Bảo vệ lẽ phải đòi hỏi mỗi người cần có thái độ đồng tình, ủng hộ những điều đúng đắn và phản đối hành vi sai trái.', answer: true, explanation: 'Đây là yêu cầu cốt lõi của việc bảo vệ lẽ phải.' },
+                    { label: 'c)', text: 'Mục tiêu của Lan là phù hợp vì góp phần hình thành ý thức và trách nhiệm bảo vệ môi trường.', answer: true, explanation: 'Mục tiêu này thiết thực, đúng đắn và mang lại lợi ích chung.' },
+                    { label: 'd)', text: 'Khi xác định mục tiêu cá nhân, Lan chỉ cần xác định kết quả mong muốn, không cần đề ra thời gian và cách thức thực hiện.', answer: false, explanation: 'Mục tiêu cá nhân hiệu quả cần rõ kết quả, thời gian hoàn thành và cách thức thực hiện.' }
+                ]
+            }
+        ];
+
+        // Bảng màu nền chuyển sắc dịu nhẹ giữa các câu hỏi
+        const BG_PALETTES = [
+            { bg: 'linear-gradient(160deg, #F8F6EF 0%, #e4f5f9 55%, #dbeeff 100%)', top: '#62D6E8', back: '#075AA4', front: '#008C89' },
+            { bg: 'linear-gradient(160deg, #F8F6EF 0%, #e6f6ec 55%, #d9f1e5 100%)', top: '#008C89', back: '#579B16', front: '#62D6E8' },
+            { bg: 'linear-gradient(160deg, #F8F6EF 0%, #fff1e0 55%, #e8f5fa 100%)', top: '#F58A13', back: '#075AA4', front: '#F58A13' },
+            { bg: 'linear-gradient(160deg, #F8F6EF 0%, #eef7e4 55%, #e1f2f7 100%)', top: '#579B16', back: '#008C89', front: '#075AA4' }
+        ];
+
+        // ============================================================
+        // 2. ÂM THANH PHẢN HỒI ĐÚNG / SAI BẰNG WEB AUDIO API
+        // ============================================================
+        let audioCtx = null;
+
+        function getAudioCtx() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playSound(isCorrect) {
+            try {
+                const ctx = getAudioCtx();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+
+                if (isCorrect) {
+                    // Âm thanh đúng: hợp âm tươi sáng, rõ ràng (C5 -> E5 -> G5)
+                    const freqs = [523.25, 659.25, 783.99];
+                    freqs.forEach((f, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(f, now + idx * 0.08);
+                        gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+                        gain.gain.exponentialRampToValueAtTime(0.28, now + idx * 0.08 + 0.02);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.35);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + idx * 0.08);
+                        osc.stop(now + idx * 0.08 + 0.38);
+                    });
+                } else {
+                    // Âm thanh sai: hai nốt trầm xuống rõ ràng
+                    const freqs = [310, 215];
+                    freqs.forEach((f, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(f, now + idx * 0.14);
+                        gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+                        gain.gain.exponentialRampToValueAtTime(0.22, now + idx * 0.14 + 0.02);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.28);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + idx * 0.14);
+                        osc.stop(now + idx * 0.14 + 0.3);
+                    });
+                }
+            } catch (e) {
+                console.warn('Không phát được âm thanh:', e);
+            }
+        }
+
+        // ============================================================
+        // 3. QUẢN LÝ TRẠNG THÁI (SỐ LƯỢT CHỈ LƯU TRONG BỘ NHỚ PHIÊN)
+        // ============================================================
+        let attemptCount = 1; // Mở lại/tải lại trang luôn về 1
+        let studentName = '';
+        let studentClass = '';
+        let quizList = [];
+        let currentIndex = 0;
+        let completedQuestions = 0;
+        let correctCount = 0;
+        let wrongCount = 0;
+        let tfAnsweredCount = 0;
+
+        // DOM Elements
+        const startScreen = document.getElementById('startScreen');
+        const quizScreen = document.getElementById('quizScreen');
+        const resultScreen = document.getElementById('resultScreen');
+        const studentNameInput = document.getElementById('studentName');
+        const studentClassInput = document.getElementById('studentClass');
+        const startError = document.getElementById('startError');
+        const startBtn = document.getElementById('startBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const retryBtn = document.getElementById('retryBtn');
+        const questionBadge = document.getElementById('questionBadge');
+        const questionContent = document.getElementById('questionContent');
+        const progressBar = document.getElementById('progressBar');
+
+        function updateAttemptDisplays() {
+            document.querySelectorAll('.attempt-count').forEach(el => {
+                el.textContent = attemptCount;
+            });
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function buildQuizList(shouldShuffle) {
+            const p1 = shouldShuffle ? shuffleArray(PART1_QUESTIONS) : [...PART1_QUESTIONS];
+            const p2 = shouldShuffle ? shuffleArray(PART2_QUESTIONS) : [...PART2_QUESTIONS];
+            return [...p1, ...p2];
+        }
+
+        function updateStatsUI() {
+            const totalScreens = quizList.length;
+            document.getElementById('statDone').textContent = `${completedQuestions}/${totalScreens}`;
+            document.getElementById('statCorrect').textContent = correctCount;
+            document.getElementById('statWrong').textContent = wrongCount;
+            const pct = totalScreens > 0 ? Math.round((completedQuestions / totalScreens) * 100) : 0;
+            progressBar.style.width = `${pct}%`;
+        }
+
+        function applyQuestionTheme(index) {
+            const p = BG_PALETTES[index % BG_PALETTES.length];
+            document.getElementById('paperBg').style.background = p.bg;
+            document.getElementById('waveTop').setAttribute('fill', p.top);
+            document.getElementById('waveBottomBack').setAttribute('fill', p.back);
+            document.getElementById('waveBottomFront').setAttribute('fill', p.front);
+        }
+
+        function setNextButtonState(enabled, isLast) {
+            nextBtn.disabled = !enabled;
+            nextBtn.textContent = isLast ? 'XEM KẾT QUẢ' : 'CÂU TIẾP THEO';
+            if (enabled) {
+                nextBtn.classList.remove('btn-next-disabled');
+                nextBtn.classList.add('btn-next-active');
+            } else {
+                nextBtn.classList.add('btn-next-disabled');
+                nextBtn.classList.remove('btn-next-active');
+            }
+        }
+
+        // ============================================================
+        // 4. HIỂN THỊ TỪNG CÂU HỎI
+        // ============================================================
+        function renderQuestion() {
+            const q = quizList[currentIndex];
+            const isLast = currentIndex === quizList.length - 1;
+            tfAnsweredCount = 0;
+
+            applyQuestionTheme(currentIndex);
+            setNextButtonState(false, isLast);
+
+            // Badge màu theo phần
+            questionBadge.textContent = `${q.part} • CÂU ${currentIndex + 1}/${quizList.length}`;
+            questionBadge.style.backgroundColor = q.type === 'mcq' ? '#075AA4' : '#008C89';
+            document.getElementById('studentInfoMini').textContent = `Học sinh: ${studentName} • Lớp: ${studentClass}`;
+
+            if (q.type === 'mcq') {
+                const letters = ['A', 'B', 'C', 'D'];
+                const optionsHtml = q.options.map((opt, idx) => `
+                    <button type="button" class="option-btn w-full p-3.5 sm:p-4 flex items-start gap-3 text-sm sm:text-base font-medium" data-index="${idx}">
+                        <span class="shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center font-extrabold text-white text-sm" style="background-color: #082B62;">
+                            ${letters[idx]}
+                        </span>
+                        <span class="leading-snug pt-0.5">${opt}</span>
+                    </button>
+                `).join('');
+
+                questionContent.innerHTML = `
+                    <h3 class="text-base sm:text-xl font-bold leading-relaxed mb-5" style="color: #082B62;">
+                        ${q.text}
+                    </h3>
+                    <div class="space-y-3" id="mcqOptions">
+                        ${optionsHtml}
+                    </div>
+                    <div id="mcqFeedback" class="hidden mt-4 p-3.5 rounded-xl border-l-4"></div>
+                `;
+
+                const optBtns = questionContent.querySelectorAll('.option-btn');
+                const feedback = document.getElementById('mcqFeedback');
+
+                optBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const chosen = parseInt(btn.getAttribute('data-index'), 10);
+                        optBtns.forEach(b => b.disabled = true);
+
+                        completedQuestions++;
+                        if (chosen === q.answer) {
+                            correctCount++;
+                            btn.classList.add('is-correct');
+                            playSound(true);
+                            feedback.className = 'mt-4 p-3.5 rounded-xl border-l-4 bg-[#eaf6dc] border-[#579B16] text-[#2c5209] text-sm sm:text-base font-semibold';
+                            feedback.innerHTML = 'Chính xác! Em làm rất tốt.';
+                        } else {
+                            wrongCount++;
+                            btn.classList.add('is-wrong');
+                            optBtns[q.answer].classList.add('is-correct');
+                            playSound(false);
+                            feedback.className = 'mt-4 p-3.5 rounded-xl border-l-4 bg-[#ffece6] border-[#d9381e] text-[#7f1d1d] text-sm sm:text-base';
+                            feedback.innerHTML = `
+                                <p class="font-bold mb-1">Chưa chính xác! Đáp án đúng là ${letters[q.answer]}.</p>
+                                <p class="italic text-[#242424]">Giải thích: ${q.explanation}</p>
+                            `;
+                        }
+                        updateStatsUI();
+                        setNextButtonState(true, isLast);
+                    });
+                });
+            } else {
+                // Phần II: Tình huống Đúng / Sai (4 mệnh đề a, b, c, d)
+                const stmtsHtml = q.statements.map((st, idx) => `
+                    <div class="rounded-2xl border-2 border-[#cde8f0] bg-[#F8F6EF] p-3.5 sm:p-4" id="stmtBox_${idx}">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <p class="text-sm sm:text-base font-medium leading-relaxed flex-1">
+                                <strong class="text-[#082B62]">${st.label}</strong> ${st.text}
+                            </p>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <button type="button" class="tf-btn px-4 py-2 text-sm min-w-[76px]" data-stmt="${idx}" data-val="true">Đúng</button>
+                                <button type="button" class="tf-btn px-4 py-2 text-sm min-w-[76px]" data-stmt="${idx}" data-val="false">Sai</button>
+                            </div>
+                        </div>
+                        <div id="stmtFb_${idx}" class="hidden mt-2.5 text-sm"></div>
+                    </div>
+                `).join('');
+
+                questionContent.innerHTML = `
+                    <div class="rounded-2xl p-4 sm:p-5 mb-5 border-2 border-[#62D6E8] bg-[#eef9fc]">
+                        <p class="text-sm sm:text-base font-semibold leading-relaxed text-[#242424]">
+                            ${q.text}
+                        </p>
+                    </div>
+                    <div class="space-y-3">
+                        ${stmtsHtml}
+                    </div>
+                `;
+
+                const tfBtns = questionContent.querySelectorAll('.tf-btn');
+                tfBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const sIdx = parseInt(btn.getAttribute('data-stmt'), 10);
+                        const chosenVal = btn.getAttribute('data-val') === 'true';
+                        const stmt = q.statements[sIdx];
+                        const box = document.getElementById(`stmtBox_${sIdx}`);
+                        const fb = document.getElementById(`stmtFb_${sIdx}`);
+                        const pairBtns = box.querySelectorAll('.tf-btn');
+
+                        pairBtns.forEach(b => b.disabled = true);
+                        tfAnsweredCount++;
+
+                        if (chosenVal === stmt.answer) {
+                            correctCount++;
+                            btn.classList.add('selected-correct');
+                            box.style.borderColor = '#579B16';
+                            playSound(true);
+                            fb.className = 'mt-2 text-sm font-semibold text-[#2c5209]';
+                            fb.textContent = 'Đúng rồi!';
+                        } else {
+                            wrongCount++;
+                            btn.classList.add('selected-wrong');
+                            pairBtns.forEach(b => {
+                                if ((b.getAttribute('data-val') === 'true') === stmt.answer) {
+                                    b.classList.add('selected-correct');
+                                }
+                            });
+                            box.style.borderColor = '#d9381e';
+                            playSound(false);
+                            fb.className = 'mt-2 text-sm text-[#7f1d1d] bg-[#ffece6] rounded-lg px-3 py-2';
+                            fb.innerHTML = `<span class="font-bold">Chưa đúng.</span> <em class="text-[#242424]">Giải thích: ${stmt.explanation}</em>`;
+                        }
+
+                        if (tfAnsweredCount === q.statements.length) {
+                            completedQuestions++;
+                            setNextButtonState(true, isLast);
+                        }
+                        updateStatsUI();
+                    });
+                });
+            }
+        }
+
+        // ============================================================
+        // 5. MÀN HÌNH TỔNG KẾT
+        // ============================================================
+        function showResults() {
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            const totalItems = PART1_QUESTIONS.length + PART2_QUESTIONS.length * 4;
+            const percent = Math.round((correctCount / totalItems) * 100);
+
+            document.getElementById('resName').textContent = studentName;
+            document.getElementById('resClass').textContent = studentClass;
+            document.getElementById('resTotal').textContent = totalItems;
+            document.getElementById('resCorrect').textContent = correctCount;
+            document.getElementById('resWrong').textContent = wrongCount;
+            document.getElementById('resPercent').textContent = `${percent}%`;
+
+            const msgEl = document.getElementById('resultMessage');
+            if (percent >= 90) {
+                msgEl.textContent = 'Xuất sắc! Chúc mừng em đã nắm rất vững kiến thức GDCD 8 Học kỳ I!';
+                msgEl.style.color = '#579B16';
+            } else if (percent >= 70) {
+                msgEl.textContent = 'Làm rất tốt! Em cố gắng ôn thêm những câu chưa đúng để đạt điểm tối đa nhé!';
+                msgEl.style.color = '#075AA4';
+            } else if (percent >= 50) {
+                msgEl.textContent = 'Khá tốt rồi! Em hãy bấm "LÀM LẠI BÀI" để luyện tập thêm và cải thiện kết quả nhé!';
+                msgEl.style.color = '#F58A13';
+            } else {
+                msgEl.textContent = 'Đừng nản chí nhé! Em đọc kỹ phần giải thích in nghiêng và thử làm lại để nhớ bài hơn nha!';
+                msgEl.style.color = '#008C89';
+            }
+
+            // Tự động gửi kết quả về Google Sheet
+            guiKetQuaLenSheet({
+                hoTen: studentName,
+                lop: studentClass,
+                attempt: attemptCount,
+                correct: correctCount,
+                total: totalItems
+            });
+
+            playSound(percent >= 50);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ============================================================
+        // 6. SỰ KIỆN NÚT BẤM
+        // ============================================================
+        function beginQuiz(shouldShuffle) {
+            quizList = buildQuizList(shouldShuffle);
+            currentIndex = 0;
+            completedQuestions = 0;
+            correctCount = 0;
+            wrongCount = 0;
+            updateAttemptDisplays();
+            updateStatsUI();
+
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            renderQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        startBtn.addEventListener('click', () => {
+            const nameVal = studentNameInput.value.trim();
+            const classVal = studentClassInput.value.trim();
+
+            if (!nameVal || !classVal) {
+                startError.textContent = 'Vui lòng nhập đầy đủ Họ tên và Lớp trước khi bắt đầu!';
+                startError.classList.remove('hidden');
+                return;
+            }
+            startError.classList.add('hidden');
+            studentName = nameVal;
+            studentClass = classVal;
+            getAudioCtx();
+            beginQuiz(false);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < quizList.length - 1) {
+                currentIndex++;
+                renderQuestion();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                showResults();
+            }
+        });
+
+        retryBtn.addEventListener('click', () => {
+            attemptCount++;
+            getAudioCtx();
+            beginQuiz(true); // Đảo ngẫu nhiên câu hỏi khi làm lại
+        });
+
+        // Khởi tạo hiển thị lượt ban đầu là 1
+        updateAttemptDisplays();
+    </script>
+</body>
+</html>
